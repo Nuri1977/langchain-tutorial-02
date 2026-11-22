@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Pin exact versions on `pnpm add` (no ^ or ~), so every episode tag is reproducible.
+savePrefix: ""
+
+allowBuilds:
+  sharp: false
+  unrs-resolver: false

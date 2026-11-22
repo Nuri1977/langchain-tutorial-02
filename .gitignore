@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# env files (only the example is committed)
+.env
+.env.*
+!.env.example
+
+# build output
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# langgraph dev local state (from ep-01)
+.langgraph_api/
+
+# misc
+.DS_Store
+coverage/
+*.log

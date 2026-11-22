@@ -1,0 +1,15 @@
+{
+  "name": "deep-agents-zero-to-hero",
+  "private": true,
+  "description": "LangChain Deep Agents: Zero to Hero. One Next.js app, one git tag per episode.",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

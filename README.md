@@ -1,0 +1,91 @@
+# LangChain Deep Agents: Zero to Hero
+
+One Next.js app, built one episode at a time. Each episode walks through a section of the official [Deep Agents docs](https://docs.langchain.com/oss/javascript/deepagents/overview) (JavaScript/TypeScript) and adds the matching feature to a research workspace. Every episode ends with an annotated git tag, so you can check out the exact code from any video.
+
+## Quick start
+
+Requirements: Node.js 22 or later and pnpm 12.
+
+```bash
+git clone <this repo>
+cd deep-agents-zero-to-hero
+pnpm install
+pnpm dev
+```
+
+Open http://localhost:3000.
+
+To get the code from a specific episode:
+
+```bash
+git checkout ep-00-scaffold
+pnpm install --frozen-lockfile
+```
+
+To see what an episode changed, compare two tags, for example `git diff ep-00-scaffold ep-01-hello-agent`.
+
+## Repo layout
+
+```
+apps/web/          Next.js 16.4 App Router UI (shadcn/ui, later AI Elements + @langchain/react)
+packages/agent/    the createDeepAgent graph and langgraph.json (from ep-01)
+docs/episodes/     per-episode notes: docs pages shown, versions, on-camera callouts
+CHANGELOG.md       one entry per episode, plus upgrade notes
+```
+
+## Episodes
+
+| # | Title | Tag | Status |
+|---|---|---|---|
+| 00 | Deep Agents vs createAgent vs LangGraph: what a harness actually is | `ep-00-scaffold` | Done |
+| 01 | Your first deep agent in TypeScript | `ep-01-hello-agent` | |
+| 02 | A streaming chat UI with useStream and AI Elements | `ep-02-streaming-chat` | |
+| 03 | Any model: providers, strings vs instances, harness profiles | `ep-03-models` | |
+| 04 | The blank system prompt: customizing your agent | `ep-04-system-prompt` | |
+| 05 | Tools, web search and MCP as live tool cards | `ep-05-tools-mcp` | |
+| 06 | Threads that survive a page reload | `ep-06-threads` | |
+| 07 | Human-in-the-loop: approve, edit, reject | `ep-07-human-in-the-loop` | |
+| 08 | Planning, made visible: the live todo panel | `ep-08-plan-panel` | |
+| 09 | The virtual filesystem and a file explorer | `ep-09-virtual-filesystem` | |
+| 10 | Permissions: read-only and protected paths | `ep-10-permissions` | |
+| 11 | Long-term memory with AGENTS.md and the Store | `ep-11-memory` | |
+| 12 | Skills: progressive disclosure on demand | `ep-12-skills` | |
+| 13 | Context engineering: summarization, offloading, a token meter | `ep-13-context-engineering` | |
+| 14 | Subagents: a researcher and a critic | `ep-14-subagents` | |
+| 15 | Live subagent cards | `ep-15-subagent-cards` | |
+| 16 | Run code safely: sandboxes and an IDE panel | `ep-16-sandbox-ide` | |
+| 17 | Interpreters and dynamic subagents: fan-out from code | `ep-17-interpreters` | |
+| 18 | Async subagents: keep chatting while research runs | `ep-18-async-subagents` | |
+| 19 | Multimodal: images and PDFs in, images out | `ep-19-multimodal` | |
+| 20 | Stop your agent burning money: middleware and fault tolerance | `ep-20-cost-guards` | |
+| 21 | Trace it and test it: LangSmith + Vitest evals | `ep-21-tracing-evals` | |
+| 22 | Multi-user: auth, thread ownership, per-user memory | `ep-22-auth` | |
+| 23 | Deploy: LangSmith Agent Server + Vercel | `ep-23-deploy` | |
+| 24 | Alternative: run the whole agent inside Next.js | `ep-24-nextjs-only` | |
+| 25 | Capstone: deep research to a finished report | `ep-25-capstone-research` | |
+| 26 | Bonus: Managed Deep Agents and AG-UI | `ep-26-managed-deep-agents` | |
+
+## Pinned stack
+
+Every version is pinned exactly (no `^` or `~`) and the lockfile is committed. Versions were checked against the npm registry on 2026-11-20.
+
+| Layer | Package | Version | Installed in |
+|---|---|---|---|
+| Framework | `next`, `react`, `react-dom` | 16.4.6, 19.3.0, 19.3.0 | ep-00 |
+| Styling | `tailwindcss`, shadcn/ui CLI (`shadcn`) | 4.3.3, 4.23.0 | ep-00 |
+| Harness | `deepagents` | 1.17.0 | ep-01 |
+| Agent framework | `langchain`, `@langchain/core` | 1.6.7, 1.4.2 | ep-01 |
+| Runtime | `@langchain/langgraph`, `@langchain/langgraph-checkpoint` | 1.7.5, 1.2.3 | ep-01 |
+| Model provider | `@langchain/anthropic` | 1.6.5 | ep-01 |
+| Local server | `@langchain/langgraph-cli` | 1.8.1 | ep-01 |
+| Validation | `zod` | 4.6.7 | ep-01 |
+| Tracing | `langsmith` | 0.13.1 | ep-01 |
+| UI hook | `@langchain/react` (brings `@langchain/langgraph-sdk` 1.17.0) | 1.3.0 | ep-02 |
+| Components | AI Elements (`ai-elements` CLI) | 1.9.1 | ep-02 |
+
+## How this repo handles library updates
+
+- Published tags never move.
+- Dependencies are upgraded only between stages, in one grouped commit with its own tag (for example `upgrade-2027-01-deepagents-1.19`), so the change can be diffed.
+- If an upgrade changes an episode's code, that episode gets an addendum tag such as `ep-07-human-in-the-loop-v2` and a note in `CHANGELOG.md`.
+- CI builds every `ep-*` tag from its own lockfile.
