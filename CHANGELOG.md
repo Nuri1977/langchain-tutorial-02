@@ -2,6 +2,14 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-01-hello-agent-v2 (2026-11-22)
+
+Addendum to ep-01, so the code never names a provider or model (the original `ep-01-hello-agent` tag is unchanged).
+
+- `agent.ts` passes `process.env.AGENT_MODEL` (`"provider:model-name"`) to `createDeepAgent` instead of a `ChatGoogle` instance; it throws a clear error when the variable is missing.
+- `hello.ts` no longer prints the model or checks a provider-specific key.
+- `.env.example`: `AGENT_MODEL` plus key slots for several providers.
+
 ## ep-01-hello-agent (2026-11-22)
 
 - `packages/agent`: `createDeepAgent` on Gemini (`ChatGoogle` from `@langchain/google`, model `gemini-4-hydrogen`) with one Zod tool, `get_current_time`.

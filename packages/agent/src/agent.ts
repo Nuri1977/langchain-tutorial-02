@@ -1,12 +1,13 @@
-import { ChatGoogle } from "@langchain/google/node";
 import { createDeepAgent } from "deepagents";
 import { tool } from "langchain";
 import * as z from "zod";
 
-// Pinned per episode, matching the ChatGoogle docs page. Google's model list
-// (checked 2026-11-22) also has "gemini-4-argon" for heavier reasoning and
-// "gemini-3.8-flash" as the previous-generation Flash model.
-export const MODEL_ID = "gemini-4-hydrogen";
+// The model comes from .env as "provider:model-name", so this file works with any
+// LangChain chat model. Install the provider's package and put its API key in .env too.
+const model = process.env.AGENT_MODEL;
+if (!model) {
+  throw new Error('AGENT_MODEL is not set. Add it to .env, for example AGENT_MODEL="provider:model-name".');
+}
 
 const getCurrentTime = tool(
   ({ timeZone }) => {
@@ -29,11 +30,7 @@ const getCurrentTime = tool(
   },
 );
 
-// ChatGoogle reads GOOGLE_API_KEY from the environment.
-const model = new ChatGoogle({ model: MODEL_ID });
-
-// createDeepAgent is synchronous: it returns the compiled graph, so no await
-// (the quickstart's `await` is harmless but unnecessary).
+// createDeepAgent is synchronous: it returns the compiled graph, so no await.
 export const agent = createDeepAgent({
   model,
   tools: [getCurrentTime],

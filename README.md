@@ -76,7 +76,7 @@ Every version is pinned exactly (no `^` or `~`) and the lockfile is committed. V
 | Harness | `deepagents` | 1.17.0 | ep-01 |
 | Agent framework | `langchain`, `@langchain/core` | 1.6.7, 1.5.0 | ep-01 |
 | Runtime | `@langchain/langgraph`, `@langchain/langgraph-checkpoint` | 1.7.5, 1.2.3 | ep-01 |
-| Model provider | `@langchain/google` (Gemini, `gemini-4-hydrogen`) | 0.2.17 | ep-01 |
+| Model provider | any LangChain chat model, set by `AGENT_MODEL` in `.env` (the series runs a small free-tier model through `@langchain/google` 0.2.17) | provider package | ep-01 |
 | Local server | `@langchain/langgraph-cli` | 1.8.1 | ep-01 |
 | Validation | `zod` | 4.6.7 | ep-01 |
 | Tracing | `langsmith` | 0.13.1 | ep-01 |
