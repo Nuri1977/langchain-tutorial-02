@@ -38,7 +38,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | # | Title | Tag | Status |
 |---|---|---|---|
 | 00 | Deep Agents vs createAgent vs LangGraph: what a harness actually is | `ep-00-scaffold` | Done |
-| 01 | Your first deep agent in TypeScript | `ep-01-hello-agent` | |
+| 01 | Your first deep agent in TypeScript | `ep-01-hello-agent` | Done |
 | 02 | A streaming chat UI with useStream and AI Elements | `ep-02-streaming-chat` | |
 | 03 | Any model: providers, strings vs instances, harness profiles | `ep-03-models` | |
 | 04 | The blank system prompt: customizing your agent | `ep-04-system-prompt` | |
@@ -67,16 +67,16 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 
 ## Pinned stack
 
-Every version is pinned exactly (no `^` or `~`) and the lockfile is committed. Versions were checked against the npm registry on 2026-11-20.
+Every version is pinned exactly (no `^` or `~`) and the lockfile is committed. Versions were checked against the npm registry on 2026-11-20 (Google provider and core 1.5.0 on 2026-11-22).
 
 | Layer | Package | Version | Installed in |
 |---|---|---|---|
 | Framework | `next`, `react`, `react-dom` | 16.4.6, 19.3.0, 19.3.0 | ep-00 |
 | Styling | `tailwindcss`, shadcn/ui CLI (`shadcn`) | 4.3.3, 4.23.0 | ep-00 |
 | Harness | `deepagents` | 1.17.0 | ep-01 |
-| Agent framework | `langchain`, `@langchain/core` | 1.6.7, 1.4.2 | ep-01 |
+| Agent framework | `langchain`, `@langchain/core` | 1.6.7, 1.5.0 | ep-01 |
 | Runtime | `@langchain/langgraph`, `@langchain/langgraph-checkpoint` | 1.7.5, 1.2.3 | ep-01 |
-| Model provider | `@langchain/anthropic` | 1.6.5 | ep-01 |
+| Model provider | `@langchain/google` (Gemini, `gemini-4-hydrogen`) | 0.2.17 | ep-01 |
 | Local server | `@langchain/langgraph-cli` | 1.8.1 | ep-01 |
 | Validation | `zod` | 4.6.7 | ep-01 |
 | Tracing | `langsmith` | 0.13.1 | ep-01 |

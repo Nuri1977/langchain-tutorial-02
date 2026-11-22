@@ -2,6 +2,13 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-01-hello-agent (2026-11-22)
+
+- `packages/agent`: `createDeepAgent` on Gemini (`ChatGoogle` from `@langchain/google`, model `gemini-4-hydrogen`) with one Zod tool, `get_current_time`.
+- `pnpm agent:hello` runs one question with `tsx`; `pnpm agent:dev` runs `langgraphjs dev` from `packages/agent/langgraph.json`.
+- `.env.example`: `GOOGLE_API_KEY` replaces `ANTHROPIC_API_KEY` for ep-01.
+- Pins: `@langchain/core` 1.5.0 (was planned as 1.4.2) and `@langchain/google` 0.2.17 in place of `@langchain/anthropic`. `esbuild` allowed under `allowBuilds`.
+
 ## ep-00-scaffold (2026-11-20)
 
 - pnpm workspace with `apps/web` (Next.js) and `packages/agent` (empty until ep-01).

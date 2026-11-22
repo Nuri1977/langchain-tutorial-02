@@ -2,5 +2,29 @@
   "name": "@repo/agent",
   "version": "0.1.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "exports": {
+    ".": "./src/agent.ts"
+  },
+  "scripts": {
+    "hello": "tsx --env-file-if-exists=../../.env src/hello.ts",
+    "dev": "langgraphjs dev",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@langchain/core": "1.5.0",
+    "@langchain/google": "0.2.17",
+    "@langchain/langgraph": "1.7.5",
+    "@langchain/langgraph-checkpoint": "1.2.3",
+    "deepagents": "1.17.0",
+    "langchain": "1.6.7",
+    "langsmith": "0.13.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@langchain/langgraph-cli": "1.8.1",
+    "@types/node": "22.20.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
 }

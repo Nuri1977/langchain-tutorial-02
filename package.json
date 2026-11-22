@@ -10,6 +10,8 @@
     "dev": "pnpm --filter web dev",
     "build": "pnpm --filter web build",
     "lint": "pnpm -r lint",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "agent:dev": "pnpm --filter @repo/agent dev",
+    "agent:hello": "pnpm --filter @repo/agent hello"
   }
 }
