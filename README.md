@@ -43,7 +43,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 03 | Any model: providers, strings vs instances, harness profiles | `ep-03-models` | Done |
 | 04 | The blank system prompt: customizing your agent | `ep-04-system-prompt` | Done |
 | 05 | Tools, web search and MCP as live tool cards | `ep-05-tools-mcp` | Done |
-| 06 | Threads that survive a page reload | `ep-06-threads` | |
+| 06 | Threads that survive a page reload | `ep-06-threads` | Done |
 | 07 | Human-in-the-loop: approve, edit, reject | `ep-07-human-in-the-loop` | |
 | 08 | Planning, made visible: the live todo panel | `ep-08-plan-panel` | |
 | 09 | The virtual filesystem and a file explorer | `ep-09-virtual-filesystem` | |
