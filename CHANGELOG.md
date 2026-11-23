@@ -2,6 +2,13 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-06-threads (2026-11-23)
+
+- `/chat?thread=<id>`: the thread ID lives in the URL (`threadId` + `onThreadId`), so a reload reopens the conversation.
+- `apps/web/components/thread-list.tsx`: "New chat" and the 20 most recent threads (`stream.client.threads.search`).
+- `apps/web/app/chat/loading.tsx`: Suspense boundary for `useSearchParams` (Cache Components).
+- The stop button cancels the run with `stream.stop()`.
+
 ## ep-05-tools-mcp (2026-11-23)
 
 - `packages/agent/src/mcp.ts`: tools from the LangChain docs MCP server through `MCPAdapter` (`@langchain/mcp-adapters` 2.0.3), minus `docs_submit_feedback`.

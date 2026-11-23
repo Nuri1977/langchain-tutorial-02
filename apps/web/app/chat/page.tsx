@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useStream } from "@langchain/react";
 import { AIMessage, HumanMessage } from "@langchain/core/messages";
 import type { agent } from "@repo/agent";
@@ -30,13 +31,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ThreadList } from "@/components/thread-list";
 import { ToolCard } from "@/components/tool-card";
 
 export default function ChatPage() {
   // Talks to the local Agent Server (pnpm agent:dev) and the graph named "agent" in langgraph.json.
+  // The thread lives in the URL (/chat?thread=<id>), so a reload reopens the same conversation.
+  const router = useRouter();
+  const threadId = useSearchParams().get("thread");
   const stream = useStream<typeof agent>({
     apiUrl: "http://localhost:2024",
     assistantId: "agent",
+    threadId,
+    onThreadId: (id) => router.replace(`/chat?thread=${id}`),
   });
   // The model for the next run, one of MODELS. The agent checks it against the same list.
   const [model, setModel] = useState<string>(MODELS[0].id);
@@ -45,6 +52,7 @@ export default function ChatPage() {
 
   return (
     <main className="mx-auto flex h-dvh w-full max-w-3xl flex-col gap-4 p-4">
+      <ThreadList client={stream.client} activeId={threadId} refreshKey={stream.isLoading} />
       <header className="flex items-center justify-end gap-2 text-sm text-muted-foreground">
         Persona
         <Select value={persona} onValueChange={setPersona}>
@@ -126,7 +134,10 @@ export default function ChatPage() {
         </PromptInputBody>
         <PromptInputFooter>
           <div />
-          <PromptInputSubmit status={stream.isLoading ? "streaming" : "ready"} />
+          <PromptInputSubmit
+            status={stream.isLoading ? "streaming" : "ready"}
+            onStop={() => stream.stop()}
+          />
         </PromptInputFooter>
       </PromptInput>
     </main>
