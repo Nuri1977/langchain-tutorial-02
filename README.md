@@ -42,7 +42,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 02 | A streaming chat UI with useStream and AI Elements | `ep-02-streaming-chat` | Done |
 | 03 | Any model: providers, strings vs instances, harness profiles | `ep-03-models` | Done |
 | 04 | The blank system prompt: customizing your agent | `ep-04-system-prompt` | Done |
-| 05 | Tools, web search and MCP as live tool cards | `ep-05-tools-mcp` | |
+| 05 | Tools, web search and MCP as live tool cards | `ep-05-tools-mcp` | Done |
 | 06 | Threads that survive a page reload | `ep-06-threads` | |
 | 07 | Human-in-the-loop: approve, edit, reject | `ep-07-human-in-the-loop` | |
 | 08 | Planning, made visible: the live todo panel | `ep-08-plan-panel` | |
@@ -82,6 +82,7 @@ Every version is pinned exactly (no `^` or `~`) and the lockfile is committed. V
 | Tracing | `langsmith` | 0.13.1 | ep-01 |
 | UI hook | `@langchain/react` (brings `@langchain/langgraph-sdk` 1.17.0) | 1.3.0 | ep-02 |
 | Components | AI Elements (`ai-elements` CLI) | 1.9.1 | ep-02 |
+| MCP | `@langchain/mcp-adapters` | 2.0.3 | ep-05 |
 
 ## How this repo handles library updates
 

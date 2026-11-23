@@ -2,6 +2,11 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-05-tools-mcp (2026-11-23)
+
+- `packages/agent/src/mcp.ts`: tools from the LangChain docs MCP server through `MCPAdapter` (`@langchain/mcp-adapters` 2.0.3), minus `docs_submit_feedback`.
+- `apps/web/components/tool-card.tsx` and the AI Elements `Tool` component: a live card per tool call in the chat.
+
 ## ep-04-system-prompt (2026-11-23)
 
 - `packages/agent/src/prompts.ts`: the agent's system prompt and two personas.
