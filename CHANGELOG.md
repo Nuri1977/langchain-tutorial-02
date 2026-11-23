@@ -2,6 +2,14 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-02-streaming-chat (2026-11-23)
+
+- The series is now called "LangChain Deep Agents in TypeScript" (app title, README, package name `langchain-tutorial-02`).
+- `apps/web/app/chat/page.tsx`: a `/chat` page that streams the agent through `useStream` from `@langchain/react` 1.3.0 (`apiUrl: "http://localhost:2024"`, `assistantId: "agent"`) and renders it with AI Elements (`Conversation`, `Message`, `MessageResponse`, `PromptInput`).
+- `useStream<typeof agent>` with `import type { agent } from "@repo/agent"`: the web app depends on the agent package for types only, so no agent code ships to the browser.
+- AI Elements 1.9.1 components added as source under `components/ai-elements/` (plus the shadcn primitives they use). They bring `ai` (types only), `streamdown` and `use-stick-to-bottom`.
+- Errors from the run (for example a busy model) show under the conversation.
+
 ## ep-01-hello-agent-v2 (2026-11-22)
 
 Addendum to ep-01, so the code never names a provider or model (the original `ep-01-hello-agent` tag is unchanged).

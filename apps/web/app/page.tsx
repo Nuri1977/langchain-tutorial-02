@@ -21,7 +21,7 @@ export default function Home() {
           Episode {formatEpisodeNumber(CURRENT_EPISODE)}
         </Badge>
         <h1 className="font-heading text-3xl font-semibold tracking-tight">
-          LangChain Deep Agents: Zero to Hero
+          LangChain Deep Agents in TypeScript
         </h1>
         <p className="text-muted-foreground">
           One Next.js app, built one episode at a time. Each episode follows a

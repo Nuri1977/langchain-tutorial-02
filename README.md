@@ -1,4 +1,4 @@
-# LangChain Deep Agents: Zero to Hero
+# LangChain Deep Agents in TypeScript
 
 One Next.js app, built one episode at a time. Each episode walks through a section of the official [Deep Agents docs](https://docs.langchain.com/oss/javascript/deepagents/overview) (JavaScript/TypeScript) and adds the matching feature to a research workspace. Every episode ends with an annotated git tag, so you can check out the exact code from any video.
 
@@ -8,7 +8,7 @@ Requirements: Node.js 22 or later and pnpm 12.
 
 ```bash
 git clone <this repo>
-cd deep-agents-zero-to-hero
+cd langchain-tutorial-02
 pnpm install
 pnpm dev
 ```
@@ -39,7 +39,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 |---|---|---|---|
 | 00 | Deep Agents vs createAgent vs LangGraph: what a harness actually is | `ep-00-scaffold` | Done |
 | 01 | Your first deep agent in TypeScript | `ep-01-hello-agent` | Done |
-| 02 | A streaming chat UI with useStream and AI Elements | `ep-02-streaming-chat` | |
+| 02 | A streaming chat UI with useStream and AI Elements | `ep-02-streaming-chat` | Done |
 | 03 | Any model: providers, strings vs instances, harness profiles | `ep-03-models` | |
 | 04 | The blank system prompt: customizing your agent | `ep-04-system-prompt` | |
 | 05 | Tools, web search and MCP as live tool cards | `ep-05-tools-mcp` | |
