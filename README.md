@@ -41,7 +41,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 01 | Your first deep agent in TypeScript | `ep-01-hello-agent` | Done |
 | 02 | A streaming chat UI with useStream and AI Elements | `ep-02-streaming-chat` | Done |
 | 03 | Any model: providers, strings vs instances, harness profiles | `ep-03-models` | Done |
-| 04 | The blank system prompt: customizing your agent | `ep-04-system-prompt` | |
+| 04 | The blank system prompt: customizing your agent | `ep-04-system-prompt` | Done |
 | 05 | Tools, web search and MCP as live tool cards | `ep-05-tools-mcp` | |
 | 06 | Threads that survive a page reload | `ep-06-threads` | |
 | 07 | Human-in-the-loop: approve, edit, reject | `ep-07-human-in-the-loop` | |
