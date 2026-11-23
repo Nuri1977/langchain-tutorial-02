@@ -1,4 +1,4 @@
-export type StageId = "zero" | "beginner" | "intermediate" | "advanced" | "hero";
+export type StageId = "start" | "beginner" | "intermediate" | "advanced" | "production";
 
 export type Stage = {
   id: StageId;
@@ -14,12 +14,12 @@ export type Episode = {
 };
 
 // Bump this at the end of every episode, in the same commit as the tag.
-export const CURRENT_EPISODE = 1;
+export const CURRENT_EPISODE = 2;
 
 export const stages: Stage[] = [
   {
-    id: "zero",
-    name: "Zero",
+    id: "start",
+    name: "Start here",
     summary: "What a harness is, and the workspace every later episode builds on.",
   },
   {
@@ -38,14 +38,14 @@ export const stages: Stage[] = [
     summary: "Subagents, sandboxes, interpreters, async work, multimodal input and cost guards.",
   },
   {
-    id: "hero",
-    name: "Hero",
+    id: "production",
+    name: "Production",
     summary: "Tracing, evals, auth, deployment and a capstone research agent.",
   },
 ];
 
 export const episodes: Episode[] = [
-  { number: 0, stage: "zero", tag: "ep-00-scaffold", title: "Deep Agents vs createAgent vs LangGraph: what a harness actually is" },
+  { number: 0, stage: "start", tag: "ep-00-scaffold", title: "Deep Agents vs createAgent vs LangGraph: what a harness actually is" },
   { number: 1, stage: "beginner", tag: "ep-01-hello-agent", title: "Your first deep agent in TypeScript" },
   { number: 2, stage: "beginner", tag: "ep-02-streaming-chat", title: "A streaming chat UI with useStream and AI Elements" },
   { number: 3, stage: "beginner", tag: "ep-03-models", title: "Any model: providers, strings vs instances, harness profiles" },
@@ -66,12 +66,12 @@ export const episodes: Episode[] = [
   { number: 18, stage: "advanced", tag: "ep-18-async-subagents", title: "Async subagents: keep chatting while research runs" },
   { number: 19, stage: "advanced", tag: "ep-19-multimodal", title: "Multimodal: images and PDFs in, images out" },
   { number: 20, stage: "advanced", tag: "ep-20-cost-guards", title: "Stop your agent burning money: middleware and fault tolerance" },
-  { number: 21, stage: "hero", tag: "ep-21-tracing-evals", title: "Trace it and test it: LangSmith + Vitest evals" },
-  { number: 22, stage: "hero", tag: "ep-22-auth", title: "Multi-user: auth, thread ownership, per-user memory" },
-  { number: 23, stage: "hero", tag: "ep-23-deploy", title: "Deploy: LangSmith Agent Server + Vercel" },
-  { number: 24, stage: "hero", tag: "ep-24-nextjs-only", title: "Alternative: run the whole agent inside Next.js" },
-  { number: 25, stage: "hero", tag: "ep-25-capstone-research", title: "Capstone: deep research to a finished report" },
-  { number: 26, stage: "hero", tag: "ep-26-managed-deep-agents", title: "Bonus: Managed Deep Agents and AG-UI" },
+  { number: 21, stage: "production", tag: "ep-21-tracing-evals", title: "Trace it and test it: LangSmith + Vitest evals" },
+  { number: 22, stage: "production", tag: "ep-22-auth", title: "Multi-user: auth, thread ownership, per-user memory" },
+  { number: 23, stage: "production", tag: "ep-23-deploy", title: "Deploy: LangSmith Agent Server + Vercel" },
+  { number: 24, stage: "production", tag: "ep-24-nextjs-only", title: "Alternative: run the whole agent inside Next.js" },
+  { number: 25, stage: "production", tag: "ep-25-capstone-research", title: "Capstone: deep research to a finished report" },
+  { number: 26, stage: "production", tag: "ep-26-managed-deep-agents", title: "Bonus: Managed Deep Agents and AG-UI" },
 ];
 
 export function formatEpisodeNumber(number: number) {
