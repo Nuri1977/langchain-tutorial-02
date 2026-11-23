@@ -2,6 +2,14 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-03-models (2026-11-23)
+
+- `packages/agent/src/models.ts`: the four models the chat can pick (Gemini Flash-Lite models, the ones a free-tier Google key can run), exported as `@repo/agent/models`.
+- `packages/agent/src/model-picker.ts`: middleware that swaps the model per run. The browser sends a model ID (`config.configurable.model`); the server accepts only IDs from `MODELS` and builds each model once with `initChatModel`.
+- `packages/agent/src/agent.ts`: `middleware: [modelRetryMiddleware({ maxRetries: 2 }), modelPicker]`.
+- `apps/web/app/chat/page.tsx`: a "Model" select above the conversation, sent with every `submit`.
+- `.env.example`: `AGENT_MODEL=google:gemini-3.5-flash-lite`.
+
 ## ep-02-streaming-chat (2026-11-23)
 
 - The series is now called "LangChain Deep Agents in TypeScript" (app title, README, package name `langchain-tutorial-02`).
