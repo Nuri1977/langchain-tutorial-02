@@ -1,6 +1,8 @@
 import { createDeepAgent } from "deepagents";
-import { tool } from "langchain";
+import { modelRetryMiddleware, tool } from "langchain";
 import * as z from "zod";
+
+import { modelPicker } from "./model-picker";
 
 // The model comes from .env as "provider:model-name", so this file works with any
 // LangChain chat model. Install the provider's package and put its API key in .env too.
@@ -34,6 +36,8 @@ const getCurrentTime = tool(
 export const agent = createDeepAgent({
   model,
   tools: [getCurrentTime],
+  // Busy models fail now and then ("high demand"): retry twice, with backoff, before giving up.
+  middleware: [modelRetryMiddleware({ maxRetries: 2 }), modelPicker],
   systemPrompt:
     "You are a concise research assistant. Use tools when they help, and say which ones you used.",
 });

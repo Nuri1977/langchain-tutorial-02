@@ -40,7 +40,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 00 | Deep Agents vs createAgent vs LangGraph: what a harness actually is | `ep-00-scaffold` | Done |
 | 01 | Your first deep agent in TypeScript | `ep-01-hello-agent` | Done |
 | 02 | A streaming chat UI with useStream and AI Elements | `ep-02-streaming-chat` | Done |
-| 03 | Any model: providers, strings vs instances, harness profiles | `ep-03-models` | |
+| 03 | Any model: providers, strings vs instances, harness profiles | `ep-03-models` | Done |
 | 04 | The blank system prompt: customizing your agent | `ep-04-system-prompt` | |
 | 05 | Tools, web search and MCP as live tool cards | `ep-05-tools-mcp` | |
 | 06 | Threads that survive a page reload | `ep-06-threads` | |
