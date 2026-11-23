@@ -45,7 +45,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 05 | Tools, web search and MCP as live tool cards | `ep-05-tools-mcp` | Done |
 | 06 | Threads that survive a page reload | `ep-06-threads` | Done |
 | 07 | Human-in-the-loop: approve, edit, reject | `ep-07-human-in-the-loop` | Done |
-| 08 | Planning, made visible: the live todo panel | `ep-08-plan-panel` | |
+| 08 | Planning, made visible: the live todo panel | `ep-08-plan-panel` | Done |
 | 09 | The virtual filesystem and a file explorer | `ep-09-virtual-filesystem` | |
 | 10 | Permissions: read-only and protected paths | `ep-10-permissions` | |
 | 11 | Long-term memory with AGENTS.md and the Store | `ep-11-memory` | |

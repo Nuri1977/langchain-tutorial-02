@@ -2,6 +2,11 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-08-plan-panel (2026-11-23)
+
+- `todoListMiddleware()`: the agent gets `write_todos` and a `todos` state key.
+- `apps/web/components/plan-panel.tsx`: the live plan, from `stream.values.todos`.
+
 ## ep-07-human-in-the-loop (2026-11-23)
 
 - `packages/agent/src/send-email.ts`: a demo `send_email` tool that sends nothing.
