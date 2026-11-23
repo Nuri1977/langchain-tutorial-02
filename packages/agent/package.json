@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/agent.ts"
+    ".": "./src/agent.ts",
+    "./models": "./src/models.ts"
   },
   "scripts": {
     "hello": "tsx --env-file-if-exists=../../.env src/hello.ts",
