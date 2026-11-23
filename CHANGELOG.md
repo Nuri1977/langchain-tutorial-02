@@ -2,6 +2,12 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-07-human-in-the-loop (2026-11-23)
+
+- `packages/agent/src/send-email.ts`: a demo `send_email` tool that sends nothing.
+- `interruptOn: { send_email: true }`: the run pauses before the tool runs.
+- `apps/web/components/approval-card.tsx`: Approve (or edit the body) and Reject, resumed with `stream.respond({ decisions })`.
+
 ## ep-06-threads (2026-11-23)
 
 - `/chat?thread=<id>`: the thread ID lives in the URL (`threadId` + `onThreadId`), so a reload reopens the conversation.
