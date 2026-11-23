@@ -222,6 +222,9 @@ importers:
       shadcn:
         specifier: 4.23.0
         version: 4.23.0(supports-color@7.2.0)
+      shiki:
+        specifier: 4.6.0
+        version: 4.6.0
       streamdown:
         specifier: 2.8.0
         version: 2.8.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(supports-color@7.2.0)
@@ -271,6 +274,9 @@ importers:
       '@langchain/langgraph-checkpoint':
         specifier: 1.2.3
         version: 1.2.3(@langchain/core@1.5.0(ws@8.23.0))
+      '@langchain/mcp-adapters':
+        specifier: 2.0.3
+        version: 2.0.3(@langchain/core@1.5.0(ws@8.23.0))(@langchain/langgraph@1.7.5(@langchain/core@1.5.0(ws@8.23.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.7))
       deepagents:
         specifier: 1.17.0
         version: 1.17.0(@langchain/core@1.5.0(ws@8.23.0))(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.0(ws@8.23.0)))(@langchain/langgraph-sdk@1.17.0(@langchain/core@1.5.0(ws@8.23.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(@langchain/langgraph@1.7.5(@langchain/core@1.5.0(ws@8.23.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.7))(langchain@1.6.7(@langchain/core@1.5.0(ws@8.23.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(ws@8.23.0))(langsmith@0.13.1(ws@8.23.0))
@@ -998,6 +1004,13 @@ packages:
       '@langchain/core': ^1.3.4
       zod: ^3.25.32 || ^4.2.0
 
+  '@langchain/mcp-adapters@2.0.3':
+    resolution: {integrity: sha512-DQ75p5pQIzscmxp18uDxMRZJ4d9kDJQ/uFpfd5xcMvdmrQn0xKnF//fOdu3FKCejAHNa/Qi3j2ZpMeJ+n8+EHA==}
+    engines: {node: '>=20.10.0'}
+    peerDependencies:
+      '@langchain/core': ^1.2.6
+      '@langchain/langgraph': ^1.4.18
+
   '@langchain/protocol@0.0.21':
     resolution: {integrity: sha512-HJS8Cd5GJ437MIrCnbrPHx0FJcluyOk5HdZzD081ap4SBzfWpAj/6AtI7fqpNSMo6VZEoEdaN9fIts8R0XR1AQ==}
 
@@ -1009,6 +1022,10 @@ packages:
 
   '@mermaid-js/parser@1.2.1':
     resolution: {integrity: sha512-n12NohV3mrUyUL2o93IgG/ifeW9FTyeJn3zDxkhwa8MJ9Fxg3HQMlA3RiGmD/3UnJvheztkjjQAjA2T4LmUcpw==}
+
+  '@modelcontextprotocol/client@2.4.0':
+    resolution: {integrity: sha512-LgrD2OphHuG12vfKFKz6SOnq7bKHQmhGJIAYdD+MZBn2npHEyry6uD8zvktodtl5CQM85MO0anUyD9JwmUmxww==}
+    engines: {node: '>=20'}
 
   '@modelcontextprotocol/core@2.4.0':
     resolution: {integrity: sha512-z8QBKqdfXLPzkLQuG4xp8hrVEMm1PZ1IgxMN2sMbJiFiAKOWXnAzogXn2W4aqIBlP1ea6U5yiqVquvUNM1Cj6Q==}
@@ -3269,6 +3286,10 @@ packages:
     resolution: {integrity: sha512-jZVIVilXZfAx6H20ZKKEj5dabbpD9ETmMj3uHsjMmgBzBHB6tsHrmdWB4mAiy3amtN6MOoVkfXRQu4wf1n88Rw==}
     engines: {node: '>=22.12'}
 
+  eventsource@3.0.7:
+    resolution: {integrity: sha512-CRT1WTyuQoD771GW56XEZFQ/ZoSfWid1alKGDYMmkt2yl8UXrVR4pspqWNEcqKvVIzg6PAltWjxcSSPrboA4iA==}
+    engines: {node: '>=18.0.0'}
+
   execa@5.1.1:
     resolution: {integrity: sha512-8uSpZZocAZRBAPIEINJj3Lo9HyGitllczc27Eh5YYojjMFMn8yHMDMaUHE2Jqfq05D/wucwI4JGURyXt1vchyg==}
     engines: {node: '>=10'}
@@ -4688,6 +4709,10 @@ packages:
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
+
+  pkce-challenge@5.0.2:
+    resolution: {integrity: sha512-vCc54+qyIfKC5e2UN28AZKElwqjLINgiIV3RKI8pDu93TjaAJoB3QrgMzEBouy8yOKsXVXdAinO1QArJf9x5WA==}
+    engines: {node: '>=16.20.0'}
 
   pkg-up@3.1.0:
     resolution: {integrity: sha512-nDywThFk1i4BQK4twPQ6TA4RT8bDY96yeuCVBWL3ePARCiEKDRSrNGbFIgUJpLp+XeIR65v8ra7WuJOFUBtkMA==}
@@ -6253,6 +6278,14 @@ snapshots:
       - react
       - react-dom
 
+  '@langchain/mcp-adapters@2.0.3(@langchain/core@1.5.0(ws@8.23.0))(@langchain/langgraph@1.7.5(@langchain/core@1.5.0(ws@8.23.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.7))':
+    dependencies:
+      '@langchain/core': 1.5.0(ws@8.23.0)
+      '@langchain/langgraph': 1.7.5(@langchain/core@1.5.0(ws@8.23.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.7)
+      '@modelcontextprotocol/client': 2.4.0
+      '@modelcontextprotocol/core': 2.4.0
+      zod: 4.6.7
+
   '@langchain/protocol@0.0.21': {}
 
   '@langchain/react@1.3.0(@langchain/core@1.5.0(ws@8.23.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
@@ -6266,6 +6299,16 @@ snapshots:
   '@mermaid-js/parser@1.2.1':
     dependencies:
       '@chevrotain/types': 11.1.2
+
+  '@modelcontextprotocol/client@2.4.0':
+    dependencies:
+      '@modelcontextprotocol/core': 2.4.0
+      cross-spawn: 7.0.6
+      eventsource: 3.0.7
+      eventsource-parser: 3.1.1
+      jose: 6.2.18
+      pkce-challenge: 5.0.2
+      zod: 4.6.7
 
   '@modelcontextprotocol/core@2.4.0':
     dependencies:
@@ -8743,6 +8786,10 @@ snapshots:
 
   eventsource-parser@4.1.3: {}
 
+  eventsource@3.0.7:
+    dependencies:
+      eventsource-parser: 3.1.1
+
   execa@5.1.1:
     dependencies:
       cross-spawn: 7.0.6
@@ -10422,6 +10469,8 @@ snapshots:
   picomatch@2.3.2: {}
 
   picomatch@4.0.7: {}
+
+  pkce-challenge@5.0.2: {}
 
   pkg-up@3.1.0:
     dependencies:

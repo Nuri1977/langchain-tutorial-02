@@ -30,6 +30,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ToolCard } from "@/components/tool-card";
 
 export default function ChatPage() {
   // Talks to the local Agent Server (pnpm agent:dev) and the graph named "agent" in langgraph.json.
@@ -80,13 +81,24 @@ export default function ChatPage() {
                 </Message>
               );
             }
-            if (AIMessage.isInstance(message) && message.text) {
+            if (AIMessage.isInstance(message)) {
+              // The tool calls this message asked for, with live status and output.
+              const calls = stream.toolCalls.filter((call) =>
+                message.tool_calls?.some((t) => t.id === call.callId),
+              );
               return (
-                <Message key={message.id ?? i} from="assistant">
-                  <MessageContent>
-                    <MessageResponse>{message.text}</MessageResponse>
-                  </MessageContent>
-                </Message>
+                <div key={message.id ?? i} className="flex flex-col gap-2">
+                  {calls.map((call) => (
+                    <ToolCard key={call.callId} call={call} />
+                  ))}
+                  {message.text && (
+                    <Message from="assistant">
+                      <MessageContent>
+                        <MessageResponse>{message.text}</MessageResponse>
+                      </MessageContent>
+                    </Message>
+                  )}
+                </div>
               );
             }
             return null;
