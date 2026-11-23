@@ -39,10 +39,22 @@ export default function ChatPage() {
   });
   // The model for the next run, one of MODELS. The agent checks it against the same list.
   const [model, setModel] = useState<string>(MODELS[0].id);
+  // The persona the agent appends to its system prompt for the next run.
+  const [persona, setPersona] = useState("concise");
 
   return (
     <main className="mx-auto flex h-dvh w-full max-w-3xl flex-col gap-4 p-4">
       <header className="flex items-center justify-end gap-2 text-sm text-muted-foreground">
+        Persona
+        <Select value={persona} onValueChange={setPersona}>
+          <SelectTrigger className="w-32">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="concise">Concise</SelectItem>
+            <SelectItem value="teacher">Teacher</SelectItem>
+          </SelectContent>
+        </Select>
         Model
         <Select value={model} onValueChange={setModel}>
           <SelectTrigger className="w-52">
@@ -93,7 +105,7 @@ export default function ChatPage() {
         onSubmit={({ text }) =>
           stream.submit(
             { messages: [{ type: "human", content: text }] },
-            { config: { configurable: { model } } },
+            { config: { configurable: { model, persona } } },
           )
         }
       >

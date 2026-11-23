@@ -2,6 +2,12 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-04-system-prompt (2026-11-23)
+
+- `packages/agent/src/prompts.ts`: the agent's system prompt and two personas.
+- `packages/agent/src/persona.ts`: `dynamicSystemPromptMiddleware` appends the persona from `config.configurable.persona`.
+- `apps/web/app/chat/page.tsx`: a "Persona" select (Concise, Teacher) next to the model picker.
+
 ## ep-03-models (2026-11-23)
 
 - `packages/agent/src/models.ts`: the four models the chat can pick (Gemini Flash-Lite models, the ones a free-tier Google key can run), exported as `@repo/agent/models`.
