@@ -6,6 +6,7 @@ import { mcpTools } from "./mcp";
 import { modelPicker } from "./model-picker";
 import { personaPrompt } from "./persona";
 import { SYSTEM_PROMPT } from "./prompts";
+import { sendEmail } from "./send-email";
 
 // The model comes from .env as "provider:model-name", so this file works with any
 // LangChain chat model. Install the provider's package and put its API key in .env too.
@@ -38,7 +39,9 @@ const getCurrentTime = tool(
 // createDeepAgent is synchronous: it returns the compiled graph, so no await.
 export const agent = createDeepAgent({
   model,
-  tools: [getCurrentTime, ...mcpTools],
+  tools: [getCurrentTime, sendEmail, ...mcpTools],
+  // Pause before these tools run, until a human approves, edits or rejects the call.
+  interruptOn: { send_email: true },
   // Busy models fail now and then ("high demand"): retry twice, with backoff, before giving up.
   middleware: [modelRetryMiddleware({ maxRetries: 2 }), modelPicker, personaPrompt],
   systemPrompt: SYSTEM_PROMPT,
