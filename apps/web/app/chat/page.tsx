@@ -31,6 +31,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ApprovalCard, type HITLRequest } from "@/components/approval-card";
 import { ThreadList } from "@/components/thread-list";
 import { ToolCard } from "@/components/tool-card";
 
@@ -114,6 +115,14 @@ export default function ChatPage() {
         </ConversationContent>
         <ConversationScrollButton />
       </Conversation>
+
+      {/* The run paused on a tool in interruptOn: show the call, resume with the decision. */}
+      {stream.interrupt && (
+        <ApprovalCard
+          action={(stream.interrupt.value as HITLRequest).actionRequests[0]}
+          onDecide={(decision) => stream.respond({ decisions: [decision] })}
+        />
+      )}
 
       {stream.error != null && (
         <p className="text-sm text-destructive">
