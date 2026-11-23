@@ -2,6 +2,7 @@ import { createDeepAgent } from "deepagents";
 import { modelRetryMiddleware, tool } from "langchain";
 import * as z from "zod";
 
+import { mcpTools } from "./mcp";
 import { modelPicker } from "./model-picker";
 import { personaPrompt } from "./persona";
 import { SYSTEM_PROMPT } from "./prompts";
@@ -37,7 +38,7 @@ const getCurrentTime = tool(
 // createDeepAgent is synchronous: it returns the compiled graph, so no await.
 export const agent = createDeepAgent({
   model,
-  tools: [getCurrentTime],
+  tools: [getCurrentTime, ...mcpTools],
   // Busy models fail now and then ("high demand"): retry twice, with backoff, before giving up.
   middleware: [modelRetryMiddleware({ maxRetries: 2 }), modelPicker, personaPrompt],
   systemPrompt: SYSTEM_PROMPT,
