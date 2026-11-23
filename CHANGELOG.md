@@ -2,6 +2,10 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-09-virtual-filesystem (2026-11-23)
+
+- `apps/web/components/file-panel.tsx`: the agent's files (`stream.values.files`), with a Markdown viewer.
+
 ## ep-08-plan-panel (2026-11-23)
 
 - `todoListMiddleware()`: the agent gets `write_todos` and a `todos` state key.
