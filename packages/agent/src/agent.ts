@@ -1,5 +1,5 @@
 import { createDeepAgent } from "deepagents";
-import { modelRetryMiddleware, tool } from "langchain";
+import { modelRetryMiddleware, todoListMiddleware, tool } from "langchain";
 import * as z from "zod";
 
 import { mcpTools } from "./mcp";
@@ -43,6 +43,12 @@ export const agent = createDeepAgent({
   // Pause before these tools run, until a human approves, edits or rejects the call.
   interruptOn: { send_email: true },
   // Busy models fail now and then ("high demand"): retry twice, with backoff, before giving up.
-  middleware: [modelRetryMiddleware({ maxRetries: 2 }), modelPicker, personaPrompt],
+  middleware: [
+    modelRetryMiddleware({ maxRetries: 2 }),
+    modelPicker,
+    personaPrompt,
+    // Planning is opt-in since deepagents 1.12.0: this adds write_todos and a todos state key.
+    todoListMiddleware(),
+  ],
   systemPrompt: SYSTEM_PROMPT,
 });

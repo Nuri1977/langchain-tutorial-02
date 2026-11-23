@@ -32,6 +32,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ApprovalCard, type HITLRequest } from "@/components/approval-card";
+import { PlanPanel } from "@/components/plan-panel";
 import { ThreadList } from "@/components/thread-list";
 import { ToolCard } from "@/components/tool-card";
 
@@ -54,6 +55,10 @@ export default function ChatPage() {
   return (
     <main className="mx-auto flex h-dvh w-full max-w-3xl flex-col gap-4 p-4">
       <ThreadList client={stream.client} activeId={threadId} refreshKey={stream.isLoading} />
+      {/* The right column: what the agent is working on. */}
+      <aside className="fixed inset-y-0 right-0 flex w-80 flex-col gap-6 overflow-y-auto border-l p-4">
+        {stream.values.todos?.length ? <PlanPanel todos={stream.values.todos} /> : null}
+      </aside>
       <header className="flex items-center justify-end gap-2 text-sm text-muted-foreground">
         Persona
         <Select value={persona} onValueChange={setPersona}>
