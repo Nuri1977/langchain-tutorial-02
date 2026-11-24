@@ -1,7 +1,7 @@
 {
-  "name": "deep-agents-zero-to-hero",
+  "name": "langchain-tutorial-02",
   "private": true,
-  "description": "LangChain Deep Agents: Zero to Hero. One Next.js app, one git tag per episode.",
+  "description": "LangChain Deep Agents in TypeScript. One Next.js app, one git tag per episode.",
   "packageManager": "pnpm@12.9.1",
   "engines": {
     "node": ">=22"

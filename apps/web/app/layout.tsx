@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Deep Agents: Zero to Hero",
+  title: "LangChain Deep Agents in TypeScript",
   description:
     "A Next.js research workspace built episode by episode with LangChain Deep Agents.",
 };

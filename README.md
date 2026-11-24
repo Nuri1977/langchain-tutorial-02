@@ -1,4 +1,4 @@
-# LangChain Deep Agents: Zero to Hero
+# LangChain Deep Agents in TypeScript
 
 One Next.js app, built one episode at a time. Each episode walks through a section of the official [Deep Agents docs](https://docs.langchain.com/oss/javascript/deepagents/overview) (JavaScript/TypeScript) and adds the matching feature to a research workspace. Every episode ends with an annotated git tag, so you can check out the exact code from any video.
 
@@ -8,7 +8,7 @@ Requirements: Node.js 22 or later and pnpm 12.
 
 ```bash
 git clone <this repo>
-cd deep-agents-zero-to-hero
+cd langchain-tutorial-02
 pnpm install
 pnpm dev
 ```

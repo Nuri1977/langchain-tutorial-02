@@ -2,6 +2,11 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-00-scaffold-v2 (2026-11-24)
+
+- Series name "LangChain Deep Agents in TypeScript" on the home page, browser title and README; root package name `langchain-tutorial-02`.
+- Roadmap stages: "Start here", Beginner, Intermediate, Advanced, "Production".
+
 ## ep-00-scaffold (2026-11-20)
 
 - pnpm workspace with `apps/web` (Next.js) and `packages/agent` (empty until ep-01).
