@@ -2,6 +2,11 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-11-memory (2026-11-25)
+
+- `packages/agent/src/memory.ts`: `CompositeBackend`, `/memories/` in the Store; `memory: ["/memories/AGENTS.md"]`.
+- `apps/web/components/memory-panel.tsx`: the memory file, read from and started in the Store.
+
 ## ep-10-permissions (2026-11-25)
 
 - `packages/agent/src/permissions.ts`: file-tool rules: writes only under `/workspace/`, `/workspace/final/` read-only.

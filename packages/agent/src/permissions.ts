@@ -7,6 +7,8 @@ export const permissions: FilesystemPermission[] = [
   { operations: ["write"], paths: ["/workspace/final/**"], mode: "deny" },
   // The workspace is where the agent may write.
   { operations: ["write"], paths: ["/workspace/**"], mode: "allow" },
+  // The agent may update its long-term memory.
+  { operations: ["write"], paths: ["/memories/**"], mode: "allow" },
   // Everywhere else, no writes.
   { operations: ["write"], paths: ["/**"], mode: "deny" },
 ];

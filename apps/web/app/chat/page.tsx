@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/select";
 import { ApprovalCard, type HITLRequest } from "@/components/approval-card";
 import { FilePanel, type FileData } from "@/components/file-panel";
+import { MemoryPanel } from "@/components/memory-panel";
 import { PlanPanel } from "@/components/plan-panel";
 import { ThreadList } from "@/components/thread-list";
 import { ToolCard } from "@/components/tool-card";
@@ -60,6 +61,7 @@ export default function ChatPage() {
       <ThreadList client={stream.client} activeId={threadId} refreshKey={stream.isLoading} />
       {/* The right column: what the agent is working on. */}
       <aside className="fixed inset-y-0 right-0 flex w-80 flex-col gap-6 overflow-y-auto border-l p-4">
+        <MemoryPanel client={stream.client} refreshKey={stream.isLoading} />
         {stream.values.todos?.length ? <PlanPanel todos={stream.values.todos} /> : null}
         {Object.keys(files).length ? <FilePanel files={files} /> : null}
       </aside>

@@ -48,7 +48,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 08 | Planning, made visible: the live todo panel | `ep-08-plan-panel` | Done |
 | 09 | The virtual filesystem and a file explorer | `ep-09-virtual-filesystem` | Done |
 | 10 | Permissions: read-only and protected paths | `ep-10-permissions` | Done |
-| 11 | Long-term memory with AGENTS.md and the Store | `ep-11-memory` | |
+| 11 | Long-term memory with AGENTS.md and the Store | `ep-11-memory` | Done |
 | 12 | Skills: progressive disclosure on demand | `ep-12-skills` | |
 | 13 | Context engineering: summarization, offloading, a token meter | `ep-13-context-engineering` | |
 | 14 | Subagents: a researcher and a critic | `ep-14-subagents` | |

@@ -3,6 +3,7 @@ import { modelRetryMiddleware, todoListMiddleware, tool } from "langchain";
 import * as z from "zod";
 
 import { mcpTools } from "./mcp";
+import { backend } from "./memory";
 import { modelPicker } from "./model-picker";
 import { permissions } from "./permissions";
 import { personaPrompt } from "./persona";
@@ -54,4 +55,7 @@ export const agent = createDeepAgent({
     todoListMiddleware(),
   ],
   systemPrompt: SYSTEM_PROMPT,
+  backend,
+  // Long-term memory: read into the system prompt when a thread starts, updated with edit_file.
+  memory: ["/memories/AGENTS.md"],
 });
