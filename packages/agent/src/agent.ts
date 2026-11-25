@@ -3,6 +3,7 @@ import { modelRetryMiddleware, todoListMiddleware, tool } from "langchain";
 import * as z from "zod";
 
 import { summarization } from "./context";
+import { interpreter } from "./interpreter";
 import { mcpTools } from "./mcp";
 import { backend } from "./memory";
 import { modelPicker } from "./model-picker";
@@ -57,6 +58,8 @@ export const agent = createDeepAgent({
     todoListMiddleware(),
     // Replaces the built-in summarization: same name, earlier trigger.
     summarization,
+    // Code instead of one tool call per model turn: loops, parallel calls, fan-out to subagents.
+    interpreter,
   ],
   systemPrompt: SYSTEM_PROMPT,
   backend,

@@ -2,6 +2,10 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-17-interpreters (2026-11-25)
+
+- `@langchain/quickjs` 0.6.7: `packages/agent/src/interpreter.ts`, an `eval` tool with `get_current_time` as `tools.getCurrentTime()` and `task()` for subagents.
+
 ## ep-16-sandbox-ide (2026-11-26)
 
 - `packages/agent/src/sandbox.ts`: a second graph (`coder`) backed by `LocalShellBackend` (local demo folder, `inheritEnv: false`, `virtualMode: true`), giving the agent the `execute` tool alongside the file tools.
