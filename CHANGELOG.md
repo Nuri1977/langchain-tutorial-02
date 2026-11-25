@@ -2,6 +2,11 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-12-skills (2026-11-25)
+
+- `packages/agent/skills/meeting-planner/`: a first skill, with a reference file.
+- `/skills/` routed to a `FilesystemBackend` (`virtualMode`); `skills: ["/skills/"]`.
+
 ## ep-11-memory (2026-11-25)
 
 - `packages/agent/src/memory.ts`: `CompositeBackend`, `/memories/` in the Store; `memory: ["/memories/AGENTS.md"]`.

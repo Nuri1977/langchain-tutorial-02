@@ -58,4 +58,6 @@ export const agent = createDeepAgent({
   backend,
   // Long-term memory: read into the system prompt when a thread starts, updated with edit_file.
   memory: ["/memories/AGENTS.md"],
+  // Skills: only their names and descriptions go into the prompt; the agent reads a SKILL.md when a task needs it.
+  skills: ["/skills/"],
 });
