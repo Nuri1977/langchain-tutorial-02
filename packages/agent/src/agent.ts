@@ -3,6 +3,7 @@ import { modelRetryMiddleware, todoListMiddleware, tool } from "langchain";
 import * as z from "zod";
 
 import { summarization } from "./context";
+import { docsSearchLimit, docsToolRetry, modelCallLimit, modelFallback } from "./guards";
 import { interpreter } from "./interpreter";
 import { mcpTools } from "./mcp";
 import { backend } from "./memory";
@@ -49,8 +50,14 @@ export const agent = createDeepAgent({
   interruptOn: { send_email: true },
   // Path rules for the file tools: where the agent may write, and what stays read-only.
   permissions,
-  // Busy models fail now and then ("high demand"): retry twice, with backoff, before giving up.
   middleware: [
+    // Cost guards and fault tolerance. The order matters: the first middleware wraps all the others,
+    // so the fallback only kicks in after the retries below it have failed.
+    modelCallLimit,
+    docsSearchLimit,
+    docsToolRetry,
+    modelFallback,
+    // Busy models fail now and then ("high demand"): retry twice, with backoff, before giving up.
     modelRetryMiddleware({ maxRetries: 2 }),
     modelPicker,
     personaPrompt,

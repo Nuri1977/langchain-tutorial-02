@@ -2,6 +2,10 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-20-cost-guards (2026-11-25)
+
+- `packages/agent/src/guards.ts`: model call limit, docs search limit, docs tool retry, model fallback.
+
 ## ep-19-multimodal (2026-11-25)
 
 - Attachments in the chat (`attachments.tsx`, `lib/content.ts`): images and PDFs as data blocks; thumbnails in the user bubble.

@@ -57,7 +57,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 17 | Interpreters and dynamic subagents: fan-out from code | `ep-17-interpreters` | Done |
 | 18 | Async subagents: keep chatting while research runs | `ep-18-async-subagents` | Done |
 | 19 | Multimodal: images and PDFs in, images out | `ep-19-multimodal` | Done |
-| 20 | Stop your agent burning money: middleware and fault tolerance | `ep-20-cost-guards` | |
+| 20 | Stop your agent burning money: middleware and fault tolerance | `ep-20-cost-guards` | Done |
 | 21 | Trace it and test it: LangSmith + Vitest evals | `ep-21-tracing-evals` | |
 | 22 | Multi-user: auth, thread ownership, per-user memory | `ep-22-auth` | |
 | 23 | Deploy: LangSmith Agent Server + Vercel | `ep-23-deploy` | |
