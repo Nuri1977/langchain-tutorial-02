@@ -35,6 +35,7 @@ import { ApprovalCard, type HITLRequest } from "@/components/approval-card";
 import { FilePanel, type FileData } from "@/components/file-panel";
 import { MemoryPanel } from "@/components/memory-panel";
 import { PlanPanel } from "@/components/plan-panel";
+import { SubagentCard } from "@/components/subagent-card";
 import { ThreadList } from "@/components/thread-list";
 import { TokenMeter } from "@/components/token-meter";
 import { ToolCard } from "@/components/tool-card";
@@ -56,6 +57,8 @@ export default function ChatPage() {
   const [model, setModel] = useState<string>(MODELS[0].id);
   // The persona the agent appends to its system prompt for the next run.
   const [persona, setPersona] = useState("concise");
+  // The subagents of this run, by the ID of the task tool call that started each one.
+  const subagents = new Map([...stream.subagents.values()].map((s) => [s.id, s]));
 
   return (
     <main className="mx-auto flex h-dvh w-full max-w-3xl flex-col gap-4 p-4">
@@ -110,9 +113,15 @@ export default function ChatPage() {
               );
               return (
                 <div key={message.id ?? i} className="flex flex-col gap-2">
-                  {calls.map((call) => (
-                    <ToolCard key={call.callId} call={call} />
-                  ))}
+                  {calls.map((call) => {
+                    // A task call that started a subagent gets a live subagent card instead.
+                    const subagent = subagents.get(call.callId);
+                    return subagent ? (
+                      <SubagentCard key={call.callId} stream={stream} subagent={subagent} />
+                    ) : (
+                      <ToolCard key={call.callId} call={call} />
+                    );
+                  })}
                   {message.text && (
                     <Message from="assistant">
                       <MessageContent>

@@ -52,7 +52,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 12 | Skills: progressive disclosure on demand | `ep-12-skills` | Done |
 | 13 | Context engineering: summarization, offloading, a token meter | `ep-13-context-engineering` | Done |
 | 14 | Subagents: a researcher and a critic | `ep-14-subagents` | Done |
-| 15 | Live subagent cards | `ep-15-subagent-cards` | |
+| 15 | Live subagent cards | `ep-15-subagent-cards` | Done |
 | 16 | Run code safely: sandboxes and an IDE panel | `ep-16-sandbox-ide` | |
 | 17 | Interpreters and dynamic subagents: fan-out from code | `ep-17-interpreters` | |
 | 18 | Async subagents: keep chatting while research runs | `ep-18-async-subagents` | |

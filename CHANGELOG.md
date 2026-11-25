@@ -2,6 +2,10 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-15-subagent-cards (2026-11-25)
+
+- `apps/web/components/subagent-card.tsx`: a live card per subagent (`stream.subagents`, `useMessages`, `useToolCalls`).
+
 ## ep-14-subagents (2026-11-25)
 
 - `packages/agent/src/subagents.ts`: a `researcher` (docs tools only) and a `critic` (no tools).
