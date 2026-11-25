@@ -4,6 +4,7 @@ import * as z from "zod";
 
 import { mcpTools } from "./mcp";
 import { modelPicker } from "./model-picker";
+import { permissions } from "./permissions";
 import { personaPrompt } from "./persona";
 import { SYSTEM_PROMPT } from "./prompts";
 import { sendEmail } from "./send-email";
@@ -42,6 +43,8 @@ export const agent = createDeepAgent({
   tools: [getCurrentTime, sendEmail, ...mcpTools],
   // Pause before these tools run, until a human approves, edits or rejects the call.
   interruptOn: { send_email: true },
+  // Path rules for the file tools: where the agent may write, and what stays read-only.
+  permissions,
   // Busy models fail now and then ("high demand"): retry twice, with backoff, before giving up.
   middleware: [
     modelRetryMiddleware({ maxRetries: 2 }),

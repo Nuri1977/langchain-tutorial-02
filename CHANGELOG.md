@@ -2,6 +2,10 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-10-permissions (2026-11-25)
+
+- `packages/agent/src/permissions.ts`: file-tool rules: writes only under `/workspace/`, `/workspace/final/` read-only.
+
 ## ep-09-virtual-filesystem (2026-11-23)
 
 - `apps/web/components/file-panel.tsx`: the agent's files (`stream.values.files`), with a Markdown viewer.

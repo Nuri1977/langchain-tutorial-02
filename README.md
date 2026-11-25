@@ -47,7 +47,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 07 | Human-in-the-loop: approve, edit, reject | `ep-07-human-in-the-loop` | Done |
 | 08 | Planning, made visible: the live todo panel | `ep-08-plan-panel` | Done |
 | 09 | The virtual filesystem and a file explorer | `ep-09-virtual-filesystem` | Done |
-| 10 | Permissions: read-only and protected paths | `ep-10-permissions` | |
+| 10 | Permissions: read-only and protected paths | `ep-10-permissions` | Done |
 | 11 | Long-term memory with AGENTS.md and the Store | `ep-11-memory` | |
 | 12 | Skills: progressive disclosure on demand | `ep-12-skills` | |
 | 13 | Context engineering: summarization, offloading, a token meter | `ep-13-context-engineering` | |
