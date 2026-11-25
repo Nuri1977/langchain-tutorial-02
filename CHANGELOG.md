@@ -2,6 +2,11 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-19-multimodal (2026-11-25)
+
+- Attachments in the chat (`attachments.tsx`, `lib/content.ts`): images and PDFs as data blocks; thumbnails in the user bubble.
+- The file panel draws `.svg` files the agent writes.
+
 ## ep-18-async-subagents (2026-11-25)
 
 - `packages/agent/src/background-researcher.ts`: a second graph (`researcher`), used as an async subagent.

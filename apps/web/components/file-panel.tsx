@@ -38,7 +38,13 @@ export function FilePanel({ files }: { files: Record<string, FileData> }) {
       </ul>
       {open && (
         <div className="min-h-0 flex-1 overflow-y-auto rounded-md bg-muted/50 p-3">
-          <MessageResponse>{text(files[open])}</MessageResponse>
+          {open.endsWith(".svg") ? (
+            // An SVG the agent wrote is drawn as an image. Inside <img>, an SVG cannot run scripts.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(text(files[open]))}`} alt={open} className="w-full" />
+          ) : (
+            <MessageResponse>{text(files[open])}</MessageResponse>
+          )}
         </div>
       )}
     </section>

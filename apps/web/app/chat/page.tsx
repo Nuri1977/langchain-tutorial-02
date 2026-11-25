@@ -21,6 +21,7 @@ import {
   PromptInput,
   PromptInputBody,
   PromptInputFooter,
+  PromptInputHeader,
   PromptInputSubmit,
   PromptInputTextarea,
 } from "@/components/ai-elements/prompt-input";
@@ -32,6 +33,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ApprovalCard, type HITLRequest } from "@/components/approval-card";
+import { AttachButton, AttachmentChips } from "@/components/attachments";
 import { FilePanel, type FileData } from "@/components/file-panel";
 import { MemoryPanel } from "@/components/memory-panel";
 import { isTaskNotification, Notice } from "@/components/notice";
@@ -40,7 +42,9 @@ import { SubagentCard } from "@/components/subagent-card";
 import { ThreadList } from "@/components/thread-list";
 import { TokenMeter } from "@/components/token-meter";
 import { ToolCard } from "@/components/tool-card";
+import { UserContent } from "@/components/user-content";
 import { useWakeUps } from "@/hooks/use-wake-ups";
+import { toContent } from "@/lib/content";
 
 function Chat({ onWake }: { onWake: () => void }) {
   // Talks to the local Agent Server (pnpm agent:dev) and the graph named "agent" in langgraph.json.
@@ -109,7 +113,9 @@ function Chat({ onWake }: { onWake: () => void }) {
               }
               return (
                 <Message key={message.id ?? i} from="user">
-                  <MessageContent>{message.text}</MessageContent>
+                  <MessageContent>
+                    <UserContent message={message} />
+                  </MessageContent>
                 </Message>
               );
             }
@@ -160,18 +166,21 @@ function Chat({ onWake }: { onWake: () => void }) {
       )}
 
       <PromptInput
-        onSubmit={({ text }) =>
+        onSubmit={({ text, files }) =>
           stream.submit(
-            { messages: [{ type: "human", content: text }] },
+            { messages: [{ type: "human", content: toContent(text, files) }] },
             { config: { configurable: { model, persona } } },
           )
         }
       >
+        <PromptInputHeader>
+          <AttachmentChips />
+        </PromptInputHeader>
         <PromptInputBody>
           <PromptInputTextarea placeholder="Ask the agent something..." />
         </PromptInputBody>
         <PromptInputFooter>
-          <div />
+          <AttachButton />
           <PromptInputSubmit
             status={stream.isLoading ? "streaming" : "ready"}
             onStop={() => stream.stop()}
