@@ -50,7 +50,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 10 | Permissions: read-only and protected paths | `ep-10-permissions` | Done |
 | 11 | Long-term memory with AGENTS.md and the Store | `ep-11-memory` | Done |
 | 12 | Skills: progressive disclosure on demand | `ep-12-skills` | Done |
-| 13 | Context engineering: summarization, offloading, a token meter | `ep-13-context-engineering` | |
+| 13 | Context engineering: summarization, offloading, a token meter | `ep-13-context-engineering` | Done |
 | 14 | Subagents: a researcher and a critic | `ep-14-subagents` | |
 | 15 | Live subagent cards | `ep-15-subagent-cards` | |
 | 16 | Run code safely: sandboxes and an IDE panel | `ep-16-sandbox-ide` | |

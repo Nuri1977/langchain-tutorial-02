@@ -2,6 +2,7 @@ import { createDeepAgent } from "deepagents";
 import { modelRetryMiddleware, todoListMiddleware, tool } from "langchain";
 import * as z from "zod";
 
+import { summarization } from "./context";
 import { mcpTools } from "./mcp";
 import { backend } from "./memory";
 import { modelPicker } from "./model-picker";
@@ -53,6 +54,8 @@ export const agent = createDeepAgent({
     personaPrompt,
     // Planning is opt-in since deepagents 1.12.0: this adds write_todos and a todos state key.
     todoListMiddleware(),
+    // Replaces the built-in summarization: same name, earlier trigger.
+    summarization,
   ],
   systemPrompt: SYSTEM_PROMPT,
   backend,

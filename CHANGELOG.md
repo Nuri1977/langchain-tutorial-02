@@ -2,6 +2,11 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-13-context-engineering (2026-11-25)
+
+- `packages/agent/src/context.ts`: the built-in summarization replaced by one that triggers at 10,000 tokens.
+- `apps/web/components/token-meter.tsx`: input tokens of the last model call.
+
 ## ep-12-skills (2026-11-25)
 
 - `packages/agent/skills/meeting-planner/`: a first skill, with a reference file.

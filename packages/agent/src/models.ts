@@ -6,3 +6,6 @@ export const MODELS = [
   { id: "google:gemini-3.1-flash-lite-preview", label: "Gemini 3.1 Flash-Lite Preview" },
   { id: "google:gemini-2.5-flash-lite", label: "Gemini 2.5 Flash-Lite" },
 ] as const;
+
+// Our early summarization trigger, in tokens (see context.ts). The chat's token meter shows it too.
+export const SUMMARIZE_AT = 10_000;
