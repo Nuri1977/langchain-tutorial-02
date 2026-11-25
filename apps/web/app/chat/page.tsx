@@ -34,13 +34,15 @@ import {
 import { ApprovalCard, type HITLRequest } from "@/components/approval-card";
 import { FilePanel, type FileData } from "@/components/file-panel";
 import { MemoryPanel } from "@/components/memory-panel";
+import { isTaskNotification, Notice } from "@/components/notice";
 import { PlanPanel } from "@/components/plan-panel";
 import { SubagentCard } from "@/components/subagent-card";
 import { ThreadList } from "@/components/thread-list";
 import { TokenMeter } from "@/components/token-meter";
 import { ToolCard } from "@/components/tool-card";
+import { useWakeUps } from "@/hooks/use-wake-ups";
 
-export default function ChatPage() {
+function Chat({ onWake }: { onWake: () => void }) {
   // Talks to the local Agent Server (pnpm agent:dev) and the graph named "agent" in langgraph.json.
   // The thread lives in the URL (/chat?thread=<id>), so a reload reopens the same conversation.
   const router = useRouter();
@@ -51,6 +53,8 @@ export default function ChatPage() {
     threadId,
     onThreadId: (id) => router.replace(`/chat?thread=${id}`),
   });
+  // When the agent wakes up on its own and finishes, remount: the new useStream loads the thread again.
+  useWakeUps(stream.client, threadId, stream.isLoading, onWake);
   // The agent's virtual filesystem. The files key is not in the inferred state type, so we name its shape.
   const files = (stream.values as { files?: Record<string, FileData> }).files ?? {};
   // The model for the next run, one of MODELS. The agent checks it against the same list.
@@ -100,6 +104,9 @@ export default function ChatPage() {
         <ConversationContent>
           {stream.messages.map((message, i) => {
             if (HumanMessage.isInstance(message)) {
+              if (isTaskNotification(message)) {
+                return <Notice key={message.id ?? i} message={message} />;
+              }
               return (
                 <Message key={message.id ?? i} from="user">
                   <MessageContent>{message.text}</MessageContent>
@@ -173,4 +180,11 @@ export default function ChatPage() {
       </PromptInput>
     </main>
   );
+}
+
+// The page remounts the chat after a background task woke the agent, so the chat shows what that
+// run added. A new key means a new Chat, and a new useStream that loads the thread from the server.
+export default function ChatPage() {
+  const [mount, setMount] = useState(0);
+  return <Chat key={mount} onWake={() => setMount((m) => m + 1)} />;
 }

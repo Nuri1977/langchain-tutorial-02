@@ -55,7 +55,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 15 | Live subagent cards | `ep-15-subagent-cards` | Done |
 | 16 | Run code safely: sandboxes and an IDE panel | `ep-16-sandbox-ide` | Done |
 | 17 | Interpreters and dynamic subagents: fan-out from code | `ep-17-interpreters` | Done |
-| 18 | Async subagents: keep chatting while research runs | `ep-18-async-subagents` | |
+| 18 | Async subagents: keep chatting while research runs | `ep-18-async-subagents` | Done |
 | 19 | Multimodal: images and PDFs in, images out | `ep-19-multimodal` | |
 | 20 | Stop your agent burning money: middleware and fault tolerance | `ep-20-cost-guards` | |
 | 21 | Trace it and test it: LangSmith + Vitest evals | `ep-21-tracing-evals` | |

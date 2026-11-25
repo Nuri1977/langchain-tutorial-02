@@ -3,7 +3,8 @@
   "dependencies": ["."],
   "graphs": {
     "agent": "./src/agent.ts:agent",
-    "coder": "./src/sandbox.ts:coder"
+    "coder": "./src/sandbox.ts:coder",
+    "researcher": "./src/background-researcher.ts:backgroundResearcher"
   },
   "env": "../../.env"
 }

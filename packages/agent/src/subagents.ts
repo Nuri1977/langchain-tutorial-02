@@ -1,4 +1,4 @@
-import type { SubAgent } from "deepagents";
+import type { AsyncSubAgent, SubAgent } from "deepagents";
 
 import { mcpTools } from "./mcp";
 
@@ -21,4 +21,12 @@ export const critic: SubAgent = {
 List at most three problems: wrong facts, missing points, or unclear wording.
 If the draft is good, say so in one sentence.`,
   tools: [],
+};
+
+// An async subagent: the researcher graph from langgraph.json, on its own thread. start_async_task
+// returns at once; when the research is done, the Agent Server wakes the main agent with the result.
+export const backgroundResearch: AsyncSubAgent = {
+  name: "background-researcher",
+  description: "Researches a LangChain question in the background, in depth, while the chat goes on. Use it when the user asks for background research.",
+  graphId: "researcher",
 };

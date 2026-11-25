@@ -11,7 +11,7 @@ import { permissions } from "./permissions";
 import { personaPrompt } from "./persona";
 import { SYSTEM_PROMPT } from "./prompts";
 import { sendEmail } from "./send-email";
-import { critic, researcher } from "./subagents";
+import { backgroundResearch, critic, researcher } from "./subagents";
 
 // The model comes from .env as "provider:model-name", so this file works with any
 // LangChain chat model. Install the provider's package and put its API key in .env too.
@@ -68,5 +68,5 @@ export const agent = createDeepAgent({
   // Skills: only their names and descriptions go into the prompt; the agent reads a SKILL.md when a task needs it.
   skills: ["/skills/"],
   // Specialists the agent can hand work to with the task tool. Each one runs in a fresh context.
-  subagents: [researcher, critic],
+  subagents: [researcher, critic, backgroundResearch],
 });

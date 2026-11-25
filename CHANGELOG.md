@@ -2,6 +2,11 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-18-async-subagents (2026-11-25)
+
+- `packages/agent/src/background-researcher.ts`: a second graph (`researcher`), used as an async subagent.
+- `apps/web/components/notice.tsx`, `apps/web/hooks/use-wake-ups.ts`: task notifications as notices; reload the chat after the agent wakes up.
+
 ## ep-17-interpreters (2026-11-25)
 
 - `@langchain/quickjs` 0.6.7: `packages/agent/src/interpreter.ts`, an `eval` tool with `get_current_time` as `tools.getCurrentTime()` and `task()` for subagents.
