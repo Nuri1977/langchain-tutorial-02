@@ -2,6 +2,10 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-14-subagents (2026-11-25)
+
+- `packages/agent/src/subagents.ts`: a `researcher` (docs tools only) and a `critic` (no tools).
+
 ## ep-13-context-engineering (2026-11-25)
 
 - `packages/agent/src/context.ts`: the built-in summarization replaced by one that triggers at 10,000 tokens.
