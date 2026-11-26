@@ -2,6 +2,12 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-23-deploy (2026-11-26)
+
+- `apps/web/lib/config.ts`: `AGENT_API_URL` from `NEXT_PUBLIC_API_URL` (defaulting to `http://localhost:2024`), used by `/chat` and `/sandbox`.
+- `apps/web/vercel.json`: Vercel pnpm monorepo build configuration.
+- Release tag `v1.0.0`.
+
 ## ep-22-auth (2026-11-26)
 
 - `packages/agent/src/auth.ts` + `langgraph.json` `auth.path`: custom `Auth` handler verifying Bearer tokens, tagging new threads with `owner`, filtering thread read/search/update/delete/runs to that owner, and enforcing per-user Store namespaces.

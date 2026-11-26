@@ -45,6 +45,7 @@ import { ToolCard } from "@/components/tool-card";
 import { TraceLink } from "@/components/trace-link";
 import { UserContent } from "@/components/user-content";
 import { useWakeUps } from "@/hooks/use-wake-ups";
+import { AGENT_API_URL } from "@/lib/config";
 import { toContent } from "@/lib/content";
 
 function Chat({
@@ -63,7 +64,7 @@ function Chat({
   // Memoize defaultHeaders: useStream compares it by reference and recreates its client if the object changes.
   const defaultHeaders = useMemo(() => ({ Authorization: `Bearer demo-${user}` }), [user]);
   const stream = useStream<typeof agent>({
-    apiUrl: "http://localhost:2024",
+    apiUrl: AGENT_API_URL,
     assistantId: "agent",
     defaultHeaders,
     threadId,

@@ -23,6 +23,7 @@ import {
   PromptInputTextarea,
 } from "@/components/ai-elements/prompt-input";
 import { ToolCard } from "@/components/tool-card";
+import { AGENT_API_URL } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 type SandboxFile = { path: string; content: string };
@@ -30,7 +31,7 @@ type SandboxFile = { path: string; content: string };
 // Three-panel IDE for the coding agent: file tree, code viewer, and streaming chat with execute cards.
 export default function SandboxPage() {
   const stream = useStream({
-    apiUrl: "http://localhost:2024",
+    apiUrl: AGENT_API_URL,
     assistantId: "coder",
   });
   const [files, setFiles] = useState<SandboxFile[]>([]);
