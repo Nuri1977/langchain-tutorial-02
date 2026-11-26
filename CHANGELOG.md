@@ -2,6 +2,11 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-26-managed-deep-agents (2026-11-26)
+
+- `packages/agent/src/agui.ts` (`pnpm agent:agui`): streams standardized AG-UI events (`RUN_STARTED`, `TOOL_CALL_*`, `TEXT_MESSAGE_CONTENT`, `RUN_FINISHED`) from our authenticated Agent Server via `@ag-ui/langgraph` 0.0.47.
+- Covers Managed Deep Agents (`managed-deepagents` 0.10.5, `defineDeepAgent`, `mda init/dev/deploy`, schedules and BYOC) vs. self-hosted `createDeepAgent`.
+
 ## ep-25-capstone-research (2026-11-26)
 
 - `packages/agent/skills/deep-research/SKILL.md`: end-to-end research skill orchestrating planning (`write_todos`), subagent research (`researcher`), report writing (`/workspace/final_report.md`), and critique (`critic`).

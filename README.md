@@ -63,7 +63,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 23 | Deploy: LangSmith Agent Server + Vercel | `ep-23-deploy` | Done |
 | 24 | Alternative: run the whole agent inside Next.js | `ep-24-nextjs-only` | Done |
 | 25 | Capstone: deep research to a finished report | `ep-25-capstone-research` | Done |
-| 26 | Bonus: Managed Deep Agents and AG-UI | `ep-26-managed-deep-agents` | |
+| 26 | Bonus: Managed Deep Agents and AG-UI | `ep-26-managed-deep-agents` | Done |
 
 ## Pinned stack
 

@@ -9,11 +9,13 @@
   },
   "scripts": {
     "hello": "tsx --env-file-if-exists=../../.env src/hello.ts",
+    "agui": "tsx --env-file-if-exists=../../.env src/agui.ts",
     "dev": "langgraphjs dev",
     "eval": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@ag-ui/langgraph": "0.0.47",
     "@langchain/core": "1.5.0",
     "@langchain/google": "0.2.17",
     "@langchain/langgraph": "1.7.5",
