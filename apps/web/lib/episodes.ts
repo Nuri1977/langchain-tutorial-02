@@ -14,7 +14,7 @@ export type Episode = {
 };
 
 // Bump this at the end of every episode, in the same commit as the tag.
-export const CURRENT_EPISODE = 15;
+export const CURRENT_EPISODE = 16;
 
 export const stages: Stage[] = [
   {

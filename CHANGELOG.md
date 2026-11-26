@@ -2,6 +2,12 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-16-sandbox-ide (2026-11-26)
+
+- `packages/agent/src/sandbox.ts`: a second graph (`coder`) backed by `LocalShellBackend` (local demo folder, `inheritEnv: false`, `virtualMode: true`), giving the agent the `execute` tool alongside the file tools.
+- `apps/web/app/api/sandbox/route.ts`: reads files from the sandbox folder so the UI can display them in real time.
+- `apps/web/app/sandbox/page.tsx`: three-panel IDE (file tree, code viewer, and streaming chat with live `execute` tool cards).
+
 ## ep-15-subagent-cards (2026-11-25)
 
 - `apps/web/components/subagent-card.tsx`: a live card per subagent (`stream.subagents`, `useMessages`, `useToolCalls`).

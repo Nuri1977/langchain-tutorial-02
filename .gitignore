@@ -15,6 +15,9 @@ dist/
 # langgraph dev local state (from ep-01)
 .langgraph_api/
 
+# local sandbox demo folder (from ep-16)
+packages/agent/.sandbox/
+
 # misc
 .DS_Store
 coverage/

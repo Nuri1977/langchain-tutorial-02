@@ -2,7 +2,8 @@
   "node_version": "22",
   "dependencies": ["."],
   "graphs": {
-    "agent": "./src/agent.ts:agent"
+    "agent": "./src/agent.ts:agent",
+    "coder": "./src/sandbox.ts:coder"
   },
   "env": "../../.env"
 }
