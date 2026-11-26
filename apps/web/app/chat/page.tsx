@@ -42,6 +42,7 @@ import { SubagentCard } from "@/components/subagent-card";
 import { ThreadList } from "@/components/thread-list";
 import { TokenMeter } from "@/components/token-meter";
 import { ToolCard } from "@/components/tool-card";
+import { TraceLink } from "@/components/trace-link";
 import { UserContent } from "@/components/user-content";
 import { useWakeUps } from "@/hooks/use-wake-ups";
 import { toContent } from "@/lib/content";
@@ -79,6 +80,7 @@ function Chat({ onWake }: { onWake: () => void }) {
         {Object.keys(files).length ? <FilePanel files={files} /> : null}
       </aside>
       <header className="flex items-center justify-end gap-2 text-sm text-muted-foreground">
+        <TraceLink />
         Persona
         <Select value={persona} onValueChange={setPersona}>
           <SelectTrigger className="w-32">

@@ -58,7 +58,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 18 | Async subagents: keep chatting while research runs | `ep-18-async-subagents` | Done |
 | 19 | Multimodal: images and PDFs in, images out | `ep-19-multimodal` | Done |
 | 20 | Stop your agent burning money: middleware and fault tolerance | `ep-20-cost-guards` | Done |
-| 21 | Trace it and test it: LangSmith + Vitest evals | `ep-21-tracing-evals` | |
+| 21 | Trace it and test it: LangSmith + Vitest evals | `ep-21-tracing-evals` | Done |
 | 22 | Multi-user: auth, thread ownership, per-user memory | `ep-22-auth` | |
 | 23 | Deploy: LangSmith Agent Server + Vercel | `ep-23-deploy` | |
 | 24 | Alternative: run the whole agent inside Next.js | `ep-24-nextjs-only` | |

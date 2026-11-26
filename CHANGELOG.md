@@ -2,6 +2,12 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-21-tracing-evals (2026-11-26)
+
+- `packages/agent/vitest.config.ts` and `packages/agent/evals/agent.eval.ts`: trajectory evaluations with Vitest 3.2.4 and `langsmith/vitest` (`ls.describe`, `ls.test`, `ls.logOutputs`, `ls.logFeedback`).
+- `apps/web/components/trace-link.tsx`: header link from `/chat` to the LangSmith traces dashboard.
+- `.env.example`: `LANGSMITH_ENDPOINT` (with EU note) and `LANGSMITH_PROJECT`.
+
 ## ep-20-cost-guards (2026-11-25)
 
 - `packages/agent/src/guards.ts`: model call limit, docs search limit, docs tool retry, model fallback.

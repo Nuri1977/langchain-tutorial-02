@@ -12,6 +12,7 @@
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
     "agent:dev": "pnpm --filter @repo/agent dev",
+    "agent:eval": "pnpm --filter @repo/agent eval",
     "agent:hello": "pnpm --filter @repo/agent hello"
   }
 }
