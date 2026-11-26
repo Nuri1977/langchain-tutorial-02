@@ -2,6 +2,12 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-22-auth (2026-11-26)
+
+- `packages/agent/src/auth.ts` + `langgraph.json` `auth.path`: custom `Auth` handler verifying Bearer tokens, tagging new threads with `owner`, filtering thread read/search/update/delete/runs to that owner, and enforcing per-user Store namespaces.
+- `packages/agent/src/memory.ts`: dynamic `StoreBackend` namespace `["memories", authUser.identity]` from `config.configurable.langgraph_auth_user`.
+- `apps/web/app/chat/page.tsx` + `memory-panel.tsx`: User switcher (Alice / Bob) passing `Authorization: Bearer ...` via `useStream` `defaultHeaders` and reading per-user memory.
+
 ## ep-21-tracing-evals (2026-11-26)
 
 - `packages/agent/vitest.config.ts` and `packages/agent/evals/agent.eval.ts`: trajectory evaluations with Vitest 3.2.4 and `langsmith/vitest` (`ls.describe`, `ls.test`, `ls.logOutputs`, `ls.logFeedback`).

@@ -277,6 +277,9 @@ importers:
       '@langchain/langgraph-checkpoint':
         specifier: 1.2.3
         version: 1.2.3(@langchain/core@1.5.0(ws@8.23.0))
+      '@langchain/langgraph-sdk':
+        specifier: 1.17.0
+        version: 1.17.0(@langchain/core@1.5.0(ws@8.23.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@langchain/mcp-adapters':
         specifier: 2.0.3
         version: 2.0.3(@langchain/core@1.5.0(ws@8.23.0))(@langchain/langgraph@1.7.5(@langchain/core@1.5.0(ws@8.23.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.7))

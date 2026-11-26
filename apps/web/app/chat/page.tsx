@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useStream } from "@langchain/react";
 import { AIMessage, HumanMessage } from "@langchain/core/messages";
@@ -47,14 +47,25 @@ import { UserContent } from "@/components/user-content";
 import { useWakeUps } from "@/hooks/use-wake-ups";
 import { toContent } from "@/lib/content";
 
-function Chat({ onWake }: { onWake: () => void }) {
+function Chat({
+  user,
+  onUserChange,
+  onWake,
+}: {
+  user: string;
+  onUserChange: (next: string) => void;
+  onWake: () => void;
+}) {
   // Talks to the local Agent Server (pnpm agent:dev) and the graph named "agent" in langgraph.json.
   // The thread lives in the URL (/chat?thread=<id>), so a reload reopens the same conversation.
   const router = useRouter();
   const threadId = useSearchParams().get("thread");
+  // Memoize defaultHeaders: useStream compares it by reference and recreates its client if the object changes.
+  const defaultHeaders = useMemo(() => ({ Authorization: `Bearer demo-${user}` }), [user]);
   const stream = useStream<typeof agent>({
     apiUrl: "http://localhost:2024",
     assistantId: "agent",
+    defaultHeaders,
     threadId,
     onThreadId: (id) => router.replace(`/chat?thread=${id}`),
   });
@@ -74,13 +85,29 @@ function Chat({ onWake }: { onWake: () => void }) {
       <ThreadList client={stream.client} activeId={threadId} refreshKey={stream.isLoading} />
       {/* The right column: what the agent is working on. */}
       <aside className="fixed inset-y-0 right-0 flex w-80 flex-col gap-6 overflow-y-auto border-l p-4">
-        <MemoryPanel client={stream.client} refreshKey={stream.isLoading} />
+        <MemoryPanel client={stream.client} userId={user} refreshKey={stream.isLoading} />
         <TokenMeter messages={stream.messages} />
         {stream.values.todos?.length ? <PlanPanel todos={stream.values.todos} /> : null}
         {Object.keys(files).length ? <FilePanel files={files} /> : null}
       </aside>
       <header className="flex items-center justify-end gap-2 text-sm text-muted-foreground">
         <TraceLink />
+        User
+        <Select
+          value={user}
+          onValueChange={(next) => {
+            router.replace("/chat");
+            onUserChange(next);
+          }}
+        >
+          <SelectTrigger className="w-24">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="alice">Alice</SelectItem>
+            <SelectItem value="bob">Bob</SelectItem>
+          </SelectContent>
+        </Select>
         Persona
         <Select value={persona} onValueChange={setPersona}>
           <SelectTrigger className="w-32">
@@ -196,6 +223,7 @@ function Chat({ onWake }: { onWake: () => void }) {
 // The page remounts the chat after a background task woke the agent, so the chat shows what that
 // run added. A new key means a new Chat, and a new useStream that loads the thread from the server.
 export default function ChatPage() {
+  const [user, setUser] = useState("alice");
   const [mount, setMount] = useState(0);
-  return <Chat key={mount} onWake={() => setMount((m) => m + 1)} />;
+  return <Chat key={`${user}-${mount}`} user={user} onUserChange={setUser} onWake={() => setMount((m) => m + 1)} />;
 }

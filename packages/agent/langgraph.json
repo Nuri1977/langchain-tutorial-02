@@ -6,5 +6,8 @@
     "coder": "./src/sandbox.ts:coder",
     "researcher": "./src/background-researcher.ts:backgroundResearcher"
   },
+  "auth": {
+    "path": "./src/auth.ts:auth"
+  },
   "env": "../../.env"
 }
