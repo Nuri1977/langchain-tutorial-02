@@ -1,8 +1,9 @@
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { CompositeBackend, FilesystemBackend, StateBackend, StoreBackend } from "deepagents";
 
-// The skills folder of this package, on disk, in the repo.
-const skillsDir = fileURLToPath(new URL("../skills", import.meta.url));
+// The skills folder of this package, on disk, in the repo (path.resolve avoids Turbopack static asset bundling).
+const skillsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../skills");
 
 // Where the agent's files go. Paths under /memories/ are routed to the Store, scoped to the
 // authenticated user; /skills/ is a folder on disk; all other paths stay in the thread's state.

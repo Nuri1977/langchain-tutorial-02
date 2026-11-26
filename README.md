@@ -61,7 +61,7 @@ CHANGELOG.md       one entry per episode, plus upgrade notes
 | 21 | Trace it and test it: LangSmith + Vitest evals | `ep-21-tracing-evals` | Done |
 | 22 | Multi-user: auth, thread ownership, per-user memory | `ep-22-auth` | Done |
 | 23 | Deploy: LangSmith Agent Server + Vercel | `ep-23-deploy` | Done |
-| 24 | Alternative: run the whole agent inside Next.js | `ep-24-nextjs-only` | |
+| 24 | Alternative: run the whole agent inside Next.js | `ep-24-nextjs-only` | Done |
 | 25 | Capstone: deep research to a finished report | `ep-25-capstone-research` | |
 | 26 | Bonus: Managed Deep Agents and AG-UI | `ep-26-managed-deep-agents` | |
 

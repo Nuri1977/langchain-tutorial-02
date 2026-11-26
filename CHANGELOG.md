@@ -2,6 +2,12 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-24-nextjs-only (2026-11-26)
+
+- `apps/web/app/api/agent/route.ts`: streams `agent.stream(..., { streamMode: "messages" })` directly from a Next.js Route Handler with no separate Agent Server.
+- `apps/web/app/embedded/page.tsx`: standalone chat UI reading the streamed response from `/api/agent`.
+- `apps/web/next.config.ts`: `serverExternalPackages` for `deepagents` and LangChain packages on the Node.js server runtime.
+
 ## ep-23-deploy (2026-11-26)
 
 - `apps/web/lib/config.ts`: `AGENT_API_URL` from `NEXT_PUBLIC_API_URL` (defaulting to `http://localhost:2024`), used by `/chat` and `/sandbox`.
