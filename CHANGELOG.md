@@ -2,6 +2,15 @@
 
 One entry per episode tag, newest first. Upgrade commits between stages get their own entry.
 
+## ep-25-capstone-research (2026-11-26)
+
+- `packages/agent/skills/deep-research/SKILL.md`: end-to-end research skill orchestrating planning (`write_todos`), subagent research (`researcher`), report writing (`/workspace/final_report.md`), and critique (`critic`).
+- `apps/web/components/file-panel.tsx`: one-click **Export** button to download `/workspace/final_report.md` (or any agent file).
+- `packages/agent/src/guards.ts`: docs search limit raised from 2 to 8 per run, so one research run can finish its report.
+- `packages/agent/src/models.ts`: `SUMMARIZE_AT` 10,000 → 40,000, so a multi-step run keeps its plan.
+- `packages/agent/src/guards.ts`, `subagents.ts`: `subagentGuards` (model fallback + retries) for the researcher and critic.
+- `packages/agent/src/agent.ts`: `modelRetryMiddleware` with `onFailure: "error"`: the default ("continue") turned a quota error into a chat message, so the fallback never ran.
+
 ## ep-24-nextjs-only (2026-11-26)
 
 - `apps/web/app/api/agent/route.ts`: streams `agent.stream(..., { streamMode: "messages" })` directly from a Next.js Route Handler with no separate Agent Server.

@@ -1,5 +1,6 @@
 import type { AsyncSubAgent, SubAgent } from "deepagents";
 
+import { subagentGuards } from "./guards";
 import { mcpTools } from "./mcp";
 
 // A researcher with only the docs tools. It does the heavy searching in its own context
@@ -11,6 +12,7 @@ export const researcher: SubAgent = {
 Return only a short summary: at most five sentences, then the links you used.
 Never include raw search results.`,
   tools: mcpTools,
+  middleware: subagentGuards,
 };
 
 // A critic with no tools of its own: it can only read the draft and think.
@@ -21,6 +23,7 @@ export const critic: SubAgent = {
 List at most three problems: wrong facts, missing points, or unclear wording.
 If the draft is good, say so in one sentence.`,
   tools: [],
+  middleware: subagentGuards,
 };
 
 // An async subagent: the researcher graph from langgraph.json, on its own thread. start_async_task

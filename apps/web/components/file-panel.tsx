@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { FileTextIcon } from "lucide-react";
+import { DownloadIcon, FileTextIcon } from "lucide-react";
 
 import { MessageResponse } from "@/components/ai-elements/message";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 // A file in the agent's virtual filesystem (StateBackend): text content plus timestamps.
@@ -20,9 +21,27 @@ export function FilePanel({ files }: { files: Record<string, FileData> }) {
   const [selected, setSelected] = useState<string | null>(null);
   const open = selected && files[selected] ? selected : paths[0];
 
+  function exportFile(path: string) {
+    const blob = new Blob([text(files[path])], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = path.split("/").pop() ?? "report.md";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <section className="flex min-h-0 flex-col gap-2 text-sm">
-      <h2 className="font-medium">Files</h2>
+      <div className="flex items-center justify-between">
+        <h2 className="font-medium">Files</h2>
+        {open && (
+          <Button size="sm" variant="outline" onClick={() => exportFile(open)}>
+            <DownloadIcon className="mr-1.5 size-3.5" />
+            Export
+          </Button>
+        )}
+      </div>
       <ul className="flex flex-col gap-1">
         {paths.map((path) => (
           <li key={path}>

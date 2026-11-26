@@ -58,7 +58,8 @@ export const agent = createDeepAgent({
     docsToolRetry,
     modelFallback,
     // Busy models fail now and then ("high demand"): retry twice, with backoff, before giving up.
-    modelRetryMiddleware({ maxRetries: 2 }),
+    // "error" re-raises the last failure, so the fallback above can switch models.
+    modelRetryMiddleware({ maxRetries: 2, onFailure: "error" }),
     modelPicker,
     personaPrompt,
     // Planning is opt-in since deepagents 1.12.0: this adds write_todos and a todos state key.
